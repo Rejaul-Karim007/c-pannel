@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pure HTML CSS C-Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f4f4;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 220px;
+            background: #333;
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin: 15px 0;
+        }
+
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .sidebar ul li a:hover {
+            background: #555;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        /* Default visible section */
+        .content-section.default {
+            display: block;
+        }
+
+        /* Show section if matched with URL hash */
+        .content-section:target {
+            display: block;
+        }
+
+        .content-section h2 {
+            margin-bottom: 10px;
+        }
+
+        .header {
+            background: #007bff;
+            color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <h2>Admin Panel</h2>
+            <ul>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#users">Users</a></li>
+                <li><a href="#settings">Settings</a></li>
+                <li><a href="#messages">Messages</a></li>
+                <li><a href="#">Logout</a></li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <div class="header">
+                <h1>Welcome, Admin</h1>
+            </div>
+
+            <!-- Sections -->
+            <section id="dashboard" class="content-section default">
+                <h2>Dashboard</h2>
+                <p>This is your dashboard overview.</p>
+            </section>
+
+            <section id="users" class="content-section">
+                <h2>User Management</h2>
+                <p>Here you can manage users.</p>
+            </section>
+
+            <section id="settings" class="content-section">
+                <h2>Settings</h2>
+                <p>Here you can change admin settings.</p>
+            </section>
+
+            <section id="messages" class="content-section">
+                <h2>Messages</h2>
+                <p>Here you can read admin messages.</p>
+            </section>
+        </div>
+    </div>
+</body>
+
+</html>
